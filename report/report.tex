@@ -1,0 +1,50 @@
+\documentclass[10pt,conference]{IEEEtran}
+
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.16}
+
+% 5-fold cross-validation, F1 in % (mean $\pm$ std over folds),
+% from report/results.json, key "cv".
+\newcommand{\cvMin}{$41.6\pm0.7$}
+\newcommand{\cvRidge}{$41.9\pm0.8$}
+\newcommand{\cvFull}{$43.0\pm0.8$}
+\newcommand{\cvSel}{$42.8\pm1.0$}
+
+\begin{document}
+\title{Learning an Interpretable Router from Structured Pre-Routing Signals}
+
+\author{
+\IEEEauthorblockN{Mario Matsas, Ioanna Poulou, Abdullah Rehman}
+\IEEEauthorblockA{CS-433 Machine Learning, EPFL, Switzerland}
+
+
+}
+
+\maketitle
+
+\section{Ethical Risk: Unequal Forecast Quality Across Question Sources}
+
+The primary ethical risk identified in our project is \textbf{unequal forecast quality across question sources due to imbalanced training data}. Our router learns when to allocate additional, computationally expensive agentic reasoning based on structured pre-routing signals. However, the training data is heavily skewed toward Polymarket, which accounts for 69.2\% of observations, compared to Manifold (17.6\%), Metaculus (10.5\%), and Infer (2.7\%, only 19 observations). Consequently, the router may learn patterns that work well for Polymarket questions but generalize poorly to underrepresented sources.
+
+The main stakeholders affected are \textbf{users of the forecasting system}, who consume probability forecasts without visibility into routing decisions. Incorrect routing may either withhold beneficial computation, reducing forecast accuracy, or allocate unnecessary resources without improving predictions. Decision-makers relying on these forecasts in financial, political, or policy contexts may also be indirectly affected.
+
+We assess the \textbf{severity of this risk as moderate}. Although the average Brier-score improvement from additional computation is relatively small, systematic routing errors could consistently disadvantage users of underrepresented platforms. The likelihood depends on how much routing patterns differ across platforms, which the limited data makes difficult to assess.
+
+
+We evaluated this risk using the \textbf{Digital Ethics Canvas}, which prompted us to consider whether our system could produce unequal outcomes across different stakeholder groups. We examined the distribution of training observations across sources and considered the overall Brier-score improvement achieved through routing. The strong dominance of Polymarket suggests a potential generalization problem, as the router has limited exposure to the characteristics of underrepresented platforms.
+
+We accounted for this risk by explicitly identifying the source imbalance and recognizing it as a limitation when interpreting our results. However, \textbf{we could not fully mitigate it}, primarily because of the limited availability of observations from underrepresented platforms. Future improvements could include collecting more balanced training data and evaluating routing performance separately for each platform.
+
+
+
+
+\begin{thebibliography}{1}
+\bibitem{brfss}
+\end{thebibliography}
+
+\end{document}
