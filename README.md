@@ -1,4 +1,3 @@
-
 # Learning an Interpretable Router from Structured Pre-Routing Signals
 
 ## Project Description
@@ -14,8 +13,7 @@ Using 1,099 matched pairs of models and questions spanning five base model famil
 1. Clone the repository:
 
    ```bash
-   git clone <repository-url>
-   cd ML4Science
+   git clone https://github.com/MarioMatsas/ML4Science.git
    ```
 2. Create and activate a virtual environment:
 
