@@ -1,22 +1,53 @@
-# Group 1: structured routing
 
-Start with `data/student/structured_routing.csv` or the equivalent `Data`
-worksheet in `structured_routing.xlsx`. The table contains 1,099 model-question
-rows over 228 unique questions. Question text is separated into
-`question_lookup.csv` for qualitative error analysis and is outside this
-group's model feature set.
+# Learning an Interpretable Router from Structured Pre-Routing Signals
 
-The predefined split contains 151 training, 34 validation, and 43 test
-questions. Every version of a question stays in the same split. Test outcomes,
-routed results, and targets are blank in student files. Complete
-`submission_template.csv` and return it for evaluation against the private
-answer key.
+## Project Description
 
-Use only columns marked `pre_routing_feature` in the data dictionary. The
-resolved outcome, routed quantities, and derived improvement variables are
-targets or evaluation fields. Agent-side cost is the primary policy cost.
+Agentic forecasting systems can improve predictive performance by allocating additional inference compute to retrieval, reasoning, and delegation. However, the benefits of additional compute vary across questions. While some questions benefit from more extensive agentic workflows, others incur unnecessary costs or even experience a decline in forecast quality. This project investigates whether structured information available after an initial inexpensive direct forecast but before the routing decision can predict the marginal value of additional agentic compute and improve the tradeoff between forecasting quality and computational cost on unseen data.
 
-The data are derived from the frozen `paired_d0_d2.csv` table behind Chapter
-3's selective-delegation analysis. Do not randomly split rows because the same
-question appears for several model families.
+Using 1,099 matched pairs of models and questions spanning five base model families and 228 unique forecasting questions, we develop interpretable routing policies that dynamically decide whether to retain the direct forecast or escalate to a more computationally expensive Orchestrator workflow. We evaluate these policies on a separate chronological test set against four transparent baselines, including always stopping, always routing, random routing, and routing based on forecast uncertainty. We examine routing policies under both computational cost penalties and budget constraints to assess whether adaptive compute allocation can achieve a more favorable balance between forecasting quality and computational cost.
 
+## Environment Setup
+
+**Python 3.10+** is required.
+
+1. Clone the repository:
+
+   ```bash
+   git clone <repository-url>
+   cd ML4Science
+   ```
+2. Create and activate a virtual environment:
+
+   ```bash
+   python3 -m venv .venv
+   source .venv/bin/activate
+   ```
+3. Install dependencies:
+
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+## Running the Project
+
+1. Activate the virtual environment:
+
+   ```bash
+   source .venv/bin/activate
+   ```
+2. Launch Jupyter and open the main notebook:
+
+   ```bash
+   jupyter notebook project.ipynb
+   ```
+
+## Collaboration
+
+This project was conducted in collaboration with the **Science, Technology, and Innovation Policy (STIP) Lab** at EPFL, supervised by **Atin Aboutorabi**, as part of the CS-433 Machine Learning **ML4Science** initiative.
+
+## Authors
+
+- Mario Matsas (mario.matsas@epfl.ch)
+- Ioanna Poulou (ioanna.poulou@epfl.ch)
+- Abdullah Rehman (TODO: Add email)
